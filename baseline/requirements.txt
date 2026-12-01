@@ -1,0 +1,16 @@
+# Python 3.11; CPU inference, no CUDA installation required.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow>=10.4,<13
+tensorflow==2.18.1
+tf-keras==2.18.0
+python-doctr==0.11.0
+# docTR imports tf2onnx unconditionally on its TensorFlow backend.
+# Pin ONNX/protobuf together to avoid incompatible newer ONNX releases.
+tf2onnx==1.16.1
+onnx==1.17.0
+protobuf==3.20.3
+zxing-cpp>=2.3,<3
+rapidfuzz>=3.9,<4

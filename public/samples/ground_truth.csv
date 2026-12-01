@@ -1,0 +1,6 @@
+filename,condition,mode,expected
+text.png,synthetic clean,text,"COMPUTER VISION CPS843 OCR SCANNER The quick brown fox jumps over the lazy dog. 1234567890"
+text_low_light.png,synthetic low light,text,"COMPUTER VISION CPS843 OCR SCANNER The quick brown fox jumps over the lazy dog. 1234567890"
+text_blur.png,synthetic blur,text,"COMPUTER VISION CPS843 OCR SCANNER The quick brown fox jumps over the lazy dog. 1234567890"
+qr.png,synthetic clean,codes,CPS843-QR-TEST
+barcode.png,synthetic clean,codes,5901234123457
