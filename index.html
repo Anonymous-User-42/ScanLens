@@ -7,7 +7,7 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <link rel="stylesheet" href="/src/style.css">
-    <meta name="scanlens-version" content="3.0.0">
+    <meta name="scanlens-version" content="3.1.0">
     <title>ScanLens</title>
 </head>
 <body>
@@ -44,6 +44,7 @@
         <section id="details" class="details" aria-label="Scan details" hidden>
             <div class="details-heading"><h2>Scan details</h2><button id="details-close" aria-label="Close details">×</button></div>
             <p id="result-note" class="muted"></p>
+            <button id="rotate">Rotate 90°</button><button id="straighten">Straighten document</button>
             <h3>Recognized text</h3><textarea id="text" rows="5" readonly placeholder="No reliable text detected"></textarea>
             <button id="copy" class="primary" disabled>Copy text</button>
             <h3>QR &amp; barcodes</h3><ul id="codes"></ul>
@@ -55,7 +56,7 @@
         <div class="details-heading"><h2 id="help-title">Using ScanLens</h2><button data-close aria-label="Close help">×</button></div>
         <p>Open the camera and aim at readable text or a code. On a verified GPU, live outlines appear automatically. Tap the shutter to keep a frame, then open its details. Use × to return to the camera.</p>
         <p>On CPU, live recognition is disabled. Take a picture or import one to scan. Hold the camera steady and use good lighting.</p>
-        <p>Recognition confidence is an estimate, not a guarantee of correctness. Images are processed on your device.</p>
+        <p>Use Rotate or Straighten in capture details for sideways or angled documents. Recognition confidence is an estimate, not a guarantee of correctness. Images are processed on your device.</p>
     </section>
     <section class="panel" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
         <div class="details-heading"><h2 id="settings-title">Settings</h2><button data-close aria-label="Close settings">×</button></div>
@@ -63,9 +64,10 @@
         <label>Compute<select id="backend"><option value="auto">Automatic (verified GPU preferred)</option><option value="webgpu">Require WebGPU</option><option value="wasm">CPU (capture only)</option></select></label>
         <label>Enhancement<select id="filter"><option value="original">Original</option><option value="gray">Grayscale</option><option value="equalize">Histogram equalization</option><option value="contrast">Contrast stretch</option><option value="median">Median filter</option><option value="sharpen">Unsharp mask</option><option value="threshold">Adaptive threshold</option></select></label>
         <p id="device" class="muted"></p><p id="runtime" class="muted"></p>
+        <details><summary>Recognition input</summary><p id="live-input-note" class="muted">No live recognition input yet.</p><canvas id="live-input" hidden></canvas></details>
         <details id="developer"><summary>Developer tools</summary>
-            <label>Live resolution<select id="quality"><option value="640" selected>Fast (640 px)</option><option value="960">Balanced (960 px)</option><option value="1280">Detailed (1280 px)</option></select></label>
-            <p class="muted">Benchmark tests the selected backend directly, without automatic safety fallback or display filtering.</p>
+            <label>Live resolution<select id="quality"><option value="640">Fast (640 px)</option><option value="960" selected>Balanced (960 px)</option><option value="1280">Detailed (1280 px)</option></select></label>
+            <p class="muted">Benchmark tests the selected backend and enhancement directly, without automatic safety fallback or display filtering.</p>
             <button id="verify">Run benchmark</button><button id="download" disabled>Export JSON</button>
             <pre id="bench" aria-live="polite">Not run.</pre>
         </details>

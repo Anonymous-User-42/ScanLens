@@ -1,4 +1,4 @@
-const CACHE = 'scanlens-v3-shell';
+const CACHE = 'scanlens-v3.1-shell';
 
 self.addEventListener('install', e => 
     e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png']))

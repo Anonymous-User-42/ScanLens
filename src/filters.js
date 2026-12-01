@@ -90,3 +90,34 @@ export function cer(expected, actual)
     } 
   return a.length ? prev[b.length] / a.length : null; 
 }
+
+// Inverse homography from a unit rectangle to ordered image corners.
+export function quadrilateralMap(points)
+{
+    if (points.length !== 4 || points.some(p => p.length !== 2 || !p.every(Number.isFinite)))
+        throw Error('Four valid corners are required.');
+    const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (points.some((a, i) => cross(a, points[(i + 1) % 4], points[(i + 2) % 4]) <= 1))
+        throw Error('Select corners clockwise: top left, top right, bottom right, bottom left.');
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = points;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const det = dx1 * dy2 - dx2 * dy1;
+    if (Math.abs(det) < 1e-8) throw Error('Invalid document corners.');
+    const g = (dx3 * dy2 - dx2 * dy3) / det, h = (dx1 * dy3 - dx3 * dy1) / det;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3;
+    const d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    return (u, v) =>
+    {
+        const z = g * u + h * v + 1;
+        return [(a * u + b * v + x0) / z, (d * u + e * v + y0) / z];
+    };
+}
+
+export function previewTransform(viewW, viewH, imageW, imageH, mirrored = false)
+{
+    const scale = Math.min(viewW / imageW, viewH / imageH);
+    const x = (viewW - imageW * scale) / 2, y = (viewH - imageH * scale) / 2;
+    return ([px, py]) => [x + (mirrored ? imageW - px : px) * scale, y + py * scale];
+}
+

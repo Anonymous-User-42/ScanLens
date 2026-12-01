@@ -38,7 +38,7 @@ def connect(serial, port):
 def server_ready(port):
     try:
         with urlopen(f'http://127.0.0.1:{port}/', timeout=1) as response:
-            return b'name="scanlens-version" content="3.0.0"' in response.read(100000)
+            return b'name="scanlens-version" content="3.1.0"' in response.read(100000)
     except OSError:
         return False
 
