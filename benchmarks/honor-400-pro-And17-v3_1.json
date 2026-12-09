@@ -1,0 +1,123 @@
+[
+  {
+    "name": "qr.png",
+    "expected": "CPS843-QR-TEST",
+    "backend": "auto",
+    "filter": "original",
+    "text": "",
+    "codes": [
+      {
+        "text": "CPS843-QR-TEST",
+        "format": "QR_CODE"
+      }
+    ],
+    "runtime": null,
+    "preprocessMs": 0.004999995231628418,
+    "ocrMs": 0,
+    "codeMs": 13.385000005364418,
+    "totalMs": 15.349999994039536,
+    "cer": null,
+    "pass": true
+  },
+  {
+    "name": "barcode.png",
+    "expected": "5901234123457",
+    "backend": "auto",
+    "filter": "original",
+    "text": "",
+    "codes": [
+      {
+        "text": "5901234123457",
+        "format": "EAN_13"
+      }
+    ],
+    "runtime": null,
+    "preprocessMs": 0.004999995231628418,
+    "ocrMs": 0,
+    "codeMs": 5.21000000834465,
+    "totalMs": 6.670000001788139,
+    "cer": null,
+    "pass": true
+  },
+  {
+    "name": "text.png",
+    "expected": "COMPUTER VISION\nCPS843 OCR SCANNER\nThe quick brown fox\njumps over the lazy dog.\n1234567890",
+    "backend": "auto",
+    "filter": "original",
+    "text": "COMPUTER VISION\nCPS843 OCR SCANNER\nThe quick brown fox\njumps over the lazy dog.\n1234567890",
+    "codes": [],
+    "runtime": {
+      "requestedBackend": "auto",
+      "detProvider": "webgpu",
+      "recProvider": "webgpu",
+      "webgpuAvailable": true
+    },
+    "metrics": {
+      "detMs": 821.4149999916553,
+      "recMs": 594.5899999886751,
+      "totalMs": 1464.9299999922514,
+      "detectedBoxes": 5,
+      "recognizedCount": 5
+    },
+    "preprocessMs": 0.004999995231628418,
+    "ocrMs": 1467.734999999404,
+    "codeMs": 0,
+    "totalMs": 2453.1050000041723,
+    "cer": 0,
+    "pass": true
+  },
+  {
+    "name": "text_low_light.png",
+    "expected": "COMPUTER VISION\nCPS843 OCR SCANNER\nThe quick brown fox\njumps over the lazy dog.\n1234567890",
+    "backend": "auto",
+    "filter": "original",
+    "text": "COMPUTER VISION\nCPS843 0CR SCANNER\nThe quick brown fox\njumps over the lazy dog.\n1234567890",
+    "codes": [],
+    "runtime": {
+      "requestedBackend": "auto",
+      "detProvider": "webgpu",
+      "recProvider": "webgpu",
+      "webgpuAvailable": true
+    },
+    "metrics": {
+      "detMs": 245.77500000596046,
+      "recMs": 229.23999999463558,
+      "totalMs": 491.67499999701977,
+      "detectedBoxes": 5,
+      "recognizedCount": 5
+    },
+    "preprocessMs": 0,
+    "ocrMs": 492.5100000053644,
+    "codeMs": 0,
+    "totalMs": 503.90000000596046,
+    "cer": 0.011111111111111112,
+    "pass": true
+  },
+  {
+    "name": "text_blur.png",
+    "expected": "COMPUTER VISION\nCPS843 OCR SCANNER\nThe quick brown fox\njumps over the lazy dog.\n1234567890",
+    "backend": "auto",
+    "filter": "original",
+    "text": "COMPUTER\nVISION\nCPS843 0CR SCANNER\nThe\nquick\nbrown\nfox\njumps\nover the\nlazy\ndog.\n1234567890",
+    "codes": [],
+    "runtime": {
+      "requestedBackend": "auto",
+      "detProvider": "webgpu",
+      "recProvider": "webgpu",
+      "webgpuAvailable": true
+    },
+    "metrics": {
+      "detMs": 244.4949999898672,
+      "recMs": 390.90000000596046,
+      "totalMs": 645.8000000119209,
+      "detectedBoxes": 14,
+      "recognizedCount": 12
+    },
+    "preprocessMs": 0,
+    "ocrMs": 646.609999999404,
+    "codeMs": 0,
+    "totalMs": 652.5400000065565,
+    "cer": 0.011111111111111112,
+    "pass": true
+  }
+]
